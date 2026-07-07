@@ -1,0 +1,6 @@
+{
+  "name": "Omni PMS Portfolio Dashboard",
+  "description": "Omni PMS is a premium, real-time multi-property Hotel Property Management System (PMS) portfolio analytics and operations dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
