@@ -68,6 +68,12 @@ export default function App() {
   const [properties, setProperties] = useState<Property[]>(initialProperties);
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const [prevPathBeforeSettings, setPrevPathBeforeSettings] = useState('/');
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -764,7 +770,9 @@ export default function App() {
               <Clock className="w-4 h-4 text-blue-500" />
               <div>
                 <span className="text-slate-400 text-[10px] block font-medium uppercase tracking-wider">System Time</span>
-                <span className="font-semibold text-slate-700">12:45 PM UTC</span>
+                <span className="font-semibold text-slate-700">
+                  {currentTime.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })} IST
+                </span>
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-2">
@@ -2649,7 +2657,7 @@ export default function App() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {filteredProperties.map(p => (
                   <div key={p.id} className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-col gap-3 justify-between h-full">
                     <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
