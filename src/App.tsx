@@ -2660,8 +2660,8 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {filteredProperties.map(p => (
                   <div key={p.id} className="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-col gap-3 justify-between h-full">
-                    <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-                      <img src={p.image} className="w-full sm:w-20 h-24 sm:h-20 object-cover rounded-lg flex-shrink-0" alt="" />
+                    <div className="flex flex-col gap-3">
+                      <img src={p.image} className="w-full h-32 object-cover rounded-lg flex-shrink-0" alt="" />
                       <div className="flex-1 space-y-1 min-w-0">
                         <h3 className="font-bold text-slate-900 text-xs sm:text-sm truncate">{p.name}</h3>
                         <p className="text-[10px] sm:text-xs text-slate-500 truncate">{p.location}</p>
