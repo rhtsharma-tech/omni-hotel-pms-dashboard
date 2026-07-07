@@ -301,7 +301,7 @@ export default function App() {
 
   const handleLinkClick = (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    if (href === '/' ? currentPath === '/' : currentPath.startsWith(href)) {
+    if (href.startsWith('/portfolio/') || href !== currentPath) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     navigate(href);
@@ -390,7 +390,7 @@ export default function App() {
       maintenanceCount,
       totalRooms,
       totalOccupied,
-      pendingArrivals: 0
+      pendingArrivals: 44
     };
   }, [propertiesWithMetrics, properties]);
 
