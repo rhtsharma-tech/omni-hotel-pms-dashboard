@@ -301,6 +301,9 @@ export default function App() {
 
   const handleLinkClick = (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    if (href === '/' ? currentPath === '/' : currentPath.startsWith(href)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     navigate(href);
   };
 
@@ -387,7 +390,7 @@ export default function App() {
       maintenanceCount,
       totalRooms,
       totalOccupied,
-      pendingArrivals: 42 - properties.reduce((acc, p) => acc + (p.rooms.filter(r => r.occupied).length - 10), 0)
+      pendingArrivals: 0
     };
   }, [propertiesWithMetrics, properties]);
 
